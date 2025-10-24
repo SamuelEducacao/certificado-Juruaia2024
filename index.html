@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerador de Certificado – Juruaia</title>
+  <style>
+    :root {
+      --azul: #0e3a66;
+      --cinza: #222;
+      --linha: #0e3a66;
+    }
+
+    /* Layout de edição (tela) */
+    body { margin: 0; font-family: "Libre Baskerville", Georgia, "Times New Roman", serif; color: var(--cinza); background: #f6f7fb; }
+    .toolbar { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e7eb; padding: 14px 16px; display: flex; gap: 8px; align-items: center; z-index: 10; }
+    .toolbar input[type="text"]{ flex: 1; padding: 10px 12px; font: 16px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; border: 1px solid #d1d5db; border-radius: 10px; }
+    .btn { padding: 10px 16px; border-radius: 10px; border: 1px solid #0ea5a4; background: #10b3b2; color: #fff; font-weight: 600; cursor: pointer; }
+    .btn:active { transform: translateY(1px); }
+
+    .paper { width: 1123px; height: 794px; margin: 24px auto; background: #fff; position: relative; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+    .moldura { position: absolute; inset: 24px; border: 6px solid var(--linha); border-radius: 4px; }
+    .conteudo { position: absolute; inset: 24px; padding: 56px 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+    /* Cabeçalho com logos */
+    .topo { position: absolute; top: 48px; left: 64px; right: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { height: 66px; object-fit: contain; }
+
+    /* Títulos */
+    h1 { font-size: 34px; letter-spacing: .06em; font-weight: 700; color: var(--azul); margin: 0 0 14px; text-transform: uppercase; }
+    .sub { font-size: 28px; letter-spacing: .32em; color: var(--azul); margin: 12px 0 4px; text-transform: uppercase; }
+    .lead { margin: 8px 0 18px; font-size: 18px; color: #333; }
+    .nome { font-size: 28px; font-weight: 700; margin: 6px 0 22px; color: #000; }
+    .paragrafo { font-size: 19px; line-height: 1.7; text-align: justify; text-justify: inter-word; }
+
+    .linha { width: 78%; height: 1px; background: #1f2937; opacity: .7; margin: 24px auto 28px; }
+
+    .rodape { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 46px; align-items: end; }
+    .ass { text-align: center; }
+    .ass hr { width: 82%; border: none; border-top: 1px solid #111; margin: 12px auto 6px; }
+
+    .assinatura { height: 70px; display: flex; justify-content: center; align-items: flex-end; margin: 0 auto 6px; }
+    .assinatura img { max-width: 85%; height: 100%; object-fit: contain; opacity: .96; }
+
+    /* aumenta só a assinatura da Elisângela */
+    .assinatura img[src*="assinatura-elizangela"] {
+      transform: scale(1.25); /* aumenta 25% */
+      margin-top: -6px; /* ajusta levemente a posição */
+    }
+
+    .cidade-data { margin-top: 28px; font-size: 18px; }
+
+    /* Impressão A4 paisagem */
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      body { background: white; }
+      .toolbar { display: none !important; }
+      .paper { box-shadow: none; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Barra para digitar o nome e imprimir -->
+  <div class="toolbar" role="region" aria-label="Ferramentas">
+    <input id="nome" type="text" placeholder="Digite o nome do participante e pressione Enter" onkeydown="if(event.key==='Enter'){gerar()}" />
+    <button class="btn" onclick="gerar()">Gerar</button>
+    <button class="btn" onclick="window.print()">Imprimir</button>
+  </div>
+
+  <!-- Página do certificado -->
+  <section class="paper" aria-label="Certificado">
+    <div class="moldura" aria-hidden="true"></div>
+
+    <div class="topo">
+      <img class="logo" id="logoPrefeitura" src="prefeitura-juruaia-logo.jpeg" alt="Prefeitura de Juruaia" />
+      <img class="logo" id="logoEspaco" src="espaco-desenvolver-logo.png" alt="Espaço Desenvolver" />
+    </div>
+
+    <div class="conteudo">
+      <h1>CENTRO DE APERFEIÇOAMENTO EM EDUCAÇÃO INCLUSIVA</h1>
+      <div class="sub">CERTIFICADO</div>
+      <div class="lead">certificamos que</div>
+
+      <div class="linha"></div>
+
+      <div id="nomeRender" class="nome">[NOME DO PARTICIPANTE]</div>
+
+      <p class="paragrafo">
+        participou da formação "<strong>Trilhas da acessibilidade: confiança, clareza e engajamento</strong>", com duração de <strong>30 horas</strong>,
+        promovido pela <strong>Secretaria Municipal de Educação de Juruaia – MG</strong> em parceria com o
+        <strong>Centro de Aperfeiçoamento em Educação Inclusiva – Espaço Desenvolver</strong>, no período de <strong>abril a novembro de 2024</strong>,
+        tendo obtido aproveitamento e frequência.
+      </p>
+
+      <div class="cidade-data">Juruaia, 24 de Fevereiro de 2025.</div>
+
+      <div class="rodape">
+        <div class="ass">
+          <div class="assinatura">
+            <img src="assinatura-elizangela.png" alt="Assinatura de Elisângela" />
+          </div>
+          <hr />
+          <div><strong>ELISÂNGELA A. PODADEIRA PRADO</strong></div>
+          <div>Secretária de Educação<br/>do Município de Juruaia/MG</div>
+        </div>
+
+        <div class="ass">
+          <div class="assinatura">
+            <img src="assinatura-elaine.png" alt="Assinatura de Elaine" />
+          </div>
+          <hr />
+          <div><strong>ELAINE C. MOREIRA</strong></div>
+          <div>Diretora Pedagógica do Espaço Desenvolver</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function gerar(){
+      const nome = (document.getElementById('nome').value || '').trim();
+      document.getElementById('nomeRender').textContent = nome || '[NOME DO PARTICIPANTE]';
+    }
+  </script>
+</body>
+</html>
